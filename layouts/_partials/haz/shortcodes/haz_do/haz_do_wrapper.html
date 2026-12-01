@@ -1,0 +1,53 @@
+{{/*
+  haz_do wrapper blade. Receives the shortcode context (.).
+  Pure semantic shell: tag + id + class around Markdown Inner.
+  No title helpers, no icon. Not a callout.
+
+  tag= from settings.shortcodes.haz_do.wrapper.tags (default allowlist in child
+  settings). Omitted or not listed → div. nav is allowlisted at your own risk;
+  prefer list_toc for on-page TOC.
+*/}}
+{{- $tag := "div" -}}
+{{- $allowedTags := slice "div" -}}
+{{- $tagsCfg := partial "haz/helpers/fn/fn_get_sys_manifest_prop.html" (dict
+  "context" .Page
+  "path" (slice "settings" "shortcodes" "haz_do" "wrapper" "tags")
+) -}}
+{{- if reflect.IsSlice $tagsCfg -}}
+  {{- $parsed := slice -}}
+  {{- range $tagsCfg -}}
+    {{- $cand := lower (strings.TrimSpace (printf "%v" .)) | replaceRE "[^a-z0-9]+" "" -}}
+    {{- if $cand -}}
+      {{- $parsed = $parsed | append $cand -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if gt (len $parsed) 0 -}}
+    {{- $allowedTags = $parsed -}}
+  {{- end -}}
+{{- end -}}
+{{- with .Get "tag" -}}
+  {{- $cand := lower (strings.TrimSpace .) | replaceRE "[^a-z0-9]+" "" -}}
+  {{- if and $cand (in $allowedTags $cand) -}}
+    {{- $tag = $cand -}}
+  {{- end -}}
+{{- end -}}
+{{- $class := "haz_do haz_do_wrapper" -}}
+{{- with .Get "class" -}}
+  {{- $extra := strings.TrimSpace . -}}
+  {{- if $extra -}}
+    {{- $class = printf "%s %s" $class $extra -}}
+  {{- end -}}
+{{- end -}}
+{{- $rootAttrs := dict "class" $class -}}
+{{- with .Get "id" -}}
+  {{- $id := strings.TrimSpace . -}}
+  {{- if $id -}}
+    {{- $rootAttrs = merge $rootAttrs (dict "id" $id) -}}
+  {{- end -}}
+{{- end -}}
+{{- $body := strings.TrimSpace .Inner | markdownify -}}
+{{- partial "haz/helpers/fn/fn_tag_tag_open.html" (dict "tag" $tag "attrs" $rootAttrs) -}}
+{{- with $body -}}
+  {{- . -}}
+{{- end -}}
+{{- printf "</%s>" $tag | safeHTML -}}

@@ -882,6 +882,21 @@ html:has(dialog[open]) body {
   margin-bottom: 0;
 }
 
+/* haz_do wrapper — semantic shell only (no icon chrome). */
+.haz_do_wrapper {
+  margin-block: 1rem;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.haz_do_wrapper > :first-child {
+  margin-top: 0;
+}
+
+.haz_do_wrapper > :last-child {
+  margin-bottom: 0;
+}
+
 /* haz_do grid. Columns come from how many cells there are.
    Phone is one column. Tablet is two. Desktop is the wide count.
    haz_do_grid_swipe_false owns these rules. swipe_true is a later pass.
