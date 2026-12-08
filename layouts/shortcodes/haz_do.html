@@ -3,7 +3,7 @@
 
   Required:
     add="…"   which blade to run. Value is one of:
-              spacer | callout | list | list_toc | tabs | tab | grid | wrapper
+              spacer | callout | list | list_toc | list_nav | tabs | tab | grid | wrapper
 
   Shared optional (any add=):
     class=    appended after kit classes. Does not replace them.
@@ -34,7 +34,13 @@
     title=       defaults to "Table of Contents" when omitted.
     title_tag=   defaults to h2. Allowlist p | h1–h6; invalid → p.
     Root is <nav> with aria-labelledby on the title. Same ul/ol body as list
-    (shared renderer). list_nav alias later if needed.
+    (shared renderer). Prefer list_toc for on-page jump lists.
+
+  Optional for add="list_nav":
+    title=       defaults to "Contents" when omitted.
+    title_tag=   defaults to h2. Allowlist p | h1–h6; invalid → p.
+    Root is <nav> with aria-labelledby on the title. Same ul/ol body as list /
+    list_toc (shared renderer). Prefer list_nav for section / manual trees.
 
   Optional for add="tabs":
     swipe=       true prints the swipe library tag for the label row.
@@ -67,7 +73,7 @@
   Blank line between stacked calls or Goldmark wraps the bunch in <p>.
   Blades: layouts/_partials/haz/shortcodes/haz_do/
   .Inner is read here, so every call must be closed or self-closed.
-  Body blades (callout, list, list_toc, tabs, tab, grid, wrapper) use a closing tag.
+  Body blades (callout, list, list_toc, list_nav, tabs, tab, grid, wrapper) use a closing tag.
 */}}
 {{- $source := "shortcode|haz_do" -}}
 {{- $inner := .Inner -}}
@@ -80,7 +86,7 @@
 {{- if not $allowed -}}
 {{- printf "<!-- %s: not in settings.shortcodes.whitelist -->" $source | safeHTML -}}
 {{- else -}}
-{{- $allowedAdds := slice "spacer" "callout" "list" "list_toc" "tabs" "tab" "grid" "wrapper" -}}
+{{- $allowedAdds := slice "spacer" "callout" "list" "list_toc" "list_nav" "tabs" "tab" "grid" "wrapper" -}}
 {{- if not (in $allowedAdds $add) -}}
 {{- printf "<!-- %s: not in settings.shortcodes.whitelist -->" $source | safeHTML -}}
 {{- else if eq $add "spacer" -}}
@@ -91,6 +97,8 @@
   {{- partial "haz/shortcodes/haz_do/haz_do_list.html" . -}}
 {{- else if eq $add "list_toc" -}}
   {{- partial "haz/shortcodes/haz_do/haz_do_list_toc.html" . -}}
+{{- else if eq $add "list_nav" -}}
+  {{- partial "haz/shortcodes/haz_do/haz_do_list_nav.html" . -}}
 {{- else if eq $add "tabs" -}}
   {{- partial "haz/shortcodes/haz_do/haz_do_tabs.html" . -}}
 {{- else if eq $add "tab" -}}

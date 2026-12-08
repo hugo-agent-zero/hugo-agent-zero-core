@@ -1,0 +1,14 @@
+{{/*
+  haz_do list_nav blade. Thin entry → shared list renderer.
+  Section / manual nav tree: <nav> landmark, aria-labelledby on the title.
+  title defaults to "Contents". title_tag defaults to h2.
+  Override with title= / title_tag=. Same ul/ol body as list / list_toc.
+*/}}
+{{- partial "haz/shortcodes/haz_do/haz_do_list_render.html" (dict
+  "sc" .
+  "root_tag" "nav"
+  "bem" "haz_do_list_nav"
+  "title_default" "Contents"
+  "title_tag_default" "h2"
+  "labelledby" true
+) -}}
