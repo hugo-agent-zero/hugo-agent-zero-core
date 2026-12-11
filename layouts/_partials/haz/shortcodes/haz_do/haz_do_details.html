@@ -1,7 +1,8 @@
 {{/*
   haz_do details blade. Receives the shortcode context (.).
   Same DOM as atoms|tag_details_summary: <details class="haz_details"> + <summary> + body.
-  summary= → <summary> label (required). Inner → Markdown body.
+  summary= (required) → <summary> label. No default — omit/blank → nothing rendered.
+  Inner → Markdown body (also required).
   open= true | 1 | yes | on → open attribute. Default closed.
   class= / id= on the details root (shared haz_do attrs).
 */}}
