@@ -3,19 +3,19 @@
 
   Required:
     add="…"   which blade to run. Value is one of:
-              spacer | callout | list | list_toc | tabs | tab | grid | wrapper
+              spacer | callout | list | list_toc | details | tabs | tab | grid | wrapper
 
-  Shared optional (any add=):
+  Shared parameters (any add=):
     class=    appended after kit classes. Does not replace them.
     id=       on the blade root. Blank omits it.
 
-  Optional for add="spacer":
+  Additional parameters for add="spacer":
     height=        number. Omitted → CSS default (.haz_do_spacer).
     height_unit=   rem (default) | em | px | vh | vw | %.
     clear=         true (default) adds haz_clear; false skips it.
     Self-close: {{< haz_do add="spacer" />}}
 
-  Optional for add="callout":
+  Additional parameters for add="callout":
     type=        CSS token (default note). Letters, digits, hyphen, underscore.
                  Kit moods include note, tip, info, code, steps, important, warning,
                  caution, cancel, happy, sad, love, peace, calendar, deadline, focus,
@@ -26,31 +26,37 @@
     step=        only for type=steps (badge, not FA). e.g. step="1" / "A" / a short word.
     type=code    trim body; if no ``` fence, wrap in one, then Markdown.
 
-  Optional for add="list":
+  Additional parameters for add="list":
     title=       optional. Inner is a Markdown ul or ol (chrome only).
     title_tag=   p (default) | h1–h6. Invalid → p.
 
-  Optional for add="list_toc":
+  Additional parameters for add="list_toc":
     title=       defaults to "Table of Contents" when omitted.
     title_tag=   defaults to h2. Allowlist p | h1–h6; invalid → p.
     Root is <nav> with aria-labelledby on the title. Same ul/ol body as list
     (shared renderer). list_nav alias later if needed.
 
-  Optional for add="tabs":
+  Additional parameters for add="tabs":
     swipe=       true prints the swipe library tag for the label row.
     Nested add="tab" shortcodes. CSS radios switch panels.
 
-  Optional for add="tab" (nested in tabs):
+  Additional parameters for add="tab" (nested in tabs):
     title=       tab label (required for a useful label).
     html=        true → Inner is markup (safeHTML); else Markdown.
     Blank line between tab calls.
 
-  Optional for add="grid":
+  Additional parameters for add="grid":
     more_after=  how many cells show on a phone before Show All. Default 4. 0 = no button.
     more_button= button label. Default "Show All". Does not turn the button on.
     Inner is markup; each element is a cell. No html= attr.
 
-  Optional for add="wrapper":
+  Additional parameters for add="details":
+    summary=   (required) <summary> label. No default — omit/blank → nothing rendered.
+               Inner is Markdown body (also required).
+    open=      true | 1 | yes | on → start open. Default closed.
+    Same DOM as tag_details_summary (details.haz_details). For FAQ exceptions.
+
+  Additional parameters for add="wrapper":
     tag=       div (default) | section | article | aside | header | footer | nav
                (settings.shortcodes.haz_do.wrapper.tags). Invalid → div.
                nav is BYO semantics; prefer list_toc for on-page TOC.
@@ -67,7 +73,7 @@
   Blank line between stacked calls or Goldmark wraps the bunch in <p>.
   Blades: layouts/_partials/haz/shortcodes/haz_do/
   .Inner is read here, so every call must be closed or self-closed.
-  Body blades (callout, list, list_toc, tabs, tab, grid, wrapper) use a closing tag.
+  Body blades (callout, list, list_toc, details, tabs, tab, grid, wrapper) use a closing tag.
 */}}
 {{- $source := "shortcode|haz_do" -}}
 {{- $inner := .Inner -}}
@@ -80,7 +86,7 @@
 {{- if not $allowed -}}
 {{- printf "<!-- %s: not in settings.shortcodes.whitelist -->" $source | safeHTML -}}
 {{- else -}}
-{{- $allowedAdds := slice "spacer" "callout" "list" "list_toc" "tabs" "tab" "grid" "wrapper" -}}
+{{- $allowedAdds := slice "spacer" "callout" "list" "list_toc" "details" "tabs" "tab" "grid" "wrapper" -}}
 {{- if not (in $allowedAdds $add) -}}
 {{- printf "<!-- %s: not in settings.shortcodes.whitelist -->" $source | safeHTML -}}
 {{- else if eq $add "spacer" -}}
@@ -91,6 +97,8 @@
   {{- partial "haz/shortcodes/haz_do/haz_do_list.html" . -}}
 {{- else if eq $add "list_toc" -}}
   {{- partial "haz/shortcodes/haz_do/haz_do_list_toc.html" . -}}
+{{- else if eq $add "details" -}}
+  {{- partial "haz/shortcodes/haz_do/haz_do_details.html" . -}}
 {{- else if eq $add "tabs" -}}
   {{- partial "haz/shortcodes/haz_do/haz_do_tabs.html" . -}}
 {{- else if eq $add "tab" -}}
