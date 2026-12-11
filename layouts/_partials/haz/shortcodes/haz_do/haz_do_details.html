@@ -1,17 +1,17 @@
 {{/*
   haz_do details blade. Receives the shortcode context (.).
   Same DOM as atoms|tag_details_summary: <details class="haz_details"> + <summary> + body.
-  title= → summary (required). Inner → Markdown body.
+  summary= → <summary> label (required). Inner → Markdown body.
   open= true | 1 | yes | on → open attribute. Default closed.
   class= / id= on the details root (shared haz_do attrs).
 */}}
-{{- $title := "" -}}
-{{- with .Get "title" -}}
-  {{- $title = strings.TrimSpace . -}}
+{{- $summary := "" -}}
+{{- with .Get "summary" -}}
+  {{- $summary = strings.TrimSpace . -}}
 {{- end -}}
 {{- $body := strings.TrimSpace .Inner | markdownify -}}
 {{- $open := partial "haz/helpers/fn/fn_haz_bool.html" (dict "value" (.Get "open") "default" false) -}}
-{{- if and $title $body -}}
+{{- if and $summary $body -}}
   {{- $class := "haz_do haz_do_details haz_details" -}}
   {{- with .Get "class" -}}
     {{- $extra := strings.TrimSpace . -}}
@@ -30,7 +30,7 @@
     {{- end -}}
   {{- end -}}
   {{- partial "haz/helpers/fn/fn_tag_tag_open.html" (dict "tag" "details" "attrs" $rootAttrs) -}}
-  <summary>{{ $title | safeHTML }}</summary>
+  <summary>{{ $summary | safeHTML }}</summary>
   {{- $body -}}
   {{- print "</details>" | safeHTML -}}
 {{- end -}}
