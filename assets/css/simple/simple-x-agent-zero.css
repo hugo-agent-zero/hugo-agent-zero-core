@@ -33,7 +33,8 @@ body > main + aside {
   margin-bottom: 0;
 }
 
-body > aside summary {
+/* All summaries (glossary details, FAQ, …) — not only landmark aside. */
+summary {
   color: var(--haz_site_primary);
 }
 
