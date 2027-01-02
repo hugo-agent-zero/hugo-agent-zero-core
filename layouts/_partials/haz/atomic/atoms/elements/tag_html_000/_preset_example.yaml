@@ -1,0 +1,5 @@
+preset:
+  # Remove leading "_" to activate an override key.
+  attrs:
+    _lang: en-US
+    _data-theme: dark
