@@ -1,0 +1,6 @@
+defaults:
+  attrs:
+    itemscope: ""
+    itemtype: https://schema.org/WebPage
+merge_paths:
+  - - attrs
